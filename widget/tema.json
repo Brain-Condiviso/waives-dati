@@ -1,14 +1,14 @@
 {
-  "personale": { "scritta": "Per te", "fondo": "#ECECEF", "accento": "#D42E1E", "strato1": "#C9CAD1", "strato2": "#DCDDE2" },
+  "personale": { "scritta": "Per te", "fondo": "#F5F6F8", "accento": "#B5322A", "strato1": "#C9CAD1", "strato2": "#DCDDE2" },
   "pubblica": { "scritta": "Pubblica", "fondo": "#E3EAF6", "accento": "#1F4FD0", "strato1": "#B9C8E6", "strato2": "#CFDAEF" },
   "carta": "#FFFFFF",
-  "inchiostro": "#101114",
+  "inchiostro": "#16191F",
   "categorie": {
-    "fare": { "nome": "Devi fare qualcosa", "colore": "#C42414" },
-    "provare": { "nome": "Nuove cose da provare", "colore": "#1F55E0" },
-    "meglio": { "nome": "Lavora meglio", "colore": "#6440D8" },
-    "ai": { "nome": "Nuove AI", "colore": "#101114" },
-    "proteggiti": { "nome": "Proteggiti", "colore": "#8A5300" },
-    "mondo": { "nome": "Il mondo dell'AI", "colore": "#55575F" }
+    "fare": { "nome": "Devi fare qualcosa", "colore": "#B83A2E" },
+    "provare": { "nome": "Nuove cose da provare", "colore": "#2D5F9A" },
+    "meglio": { "nome": "Lavora meglio", "colore": "#5A4E9C" },
+    "ai": { "nome": "Nuove AI", "colore": "#1F6E6A" },
+    "proteggiti": { "nome": "Proteggiti", "colore": "#9A6420" },
+    "mondo": { "nome": "Il mondo dell'AI", "colore": "#5D6573" }
   }
 }
