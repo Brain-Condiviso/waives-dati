@@ -49,7 +49,7 @@ const wave = (c, w) => Path({ d: [["M", 0.06, 0.5], ["Q", 0.185, 0.1, 0.31, 0.5]
 const logo = (w = 24) => VStack({ spacing: w * 0.04, width: w + 6, height: w * 0.5 + 6, label: "wAIves" }, wave(RED, w), wave(INK, w), wave(LAYER2, w));
 // The red dot: a new news item not read yet. Tapping it marks the item as read.
 const key = v => v.u + "|" + v.t;
-const dot = v => Button({ action: "leggi", args: { k: key(v) }, style: "plain", hidden: !v.n, width: 32, height: 32, label: "Segna come letta: " + v.t },
+const dot = v => Button({ action: "leggi", args: { k: key(v) }, style: "plain", hidden: !v.n, width: 32, height: 32, label: "Segna come letta" },
   Circle({ fill: RED, width: 10, height: 10 }));
 
 widget = {
