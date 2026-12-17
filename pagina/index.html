@@ -282,11 +282,81 @@ footer{background:rgba(255,255,255,.55)}
 .ctl .ib:hover,.mbar .ib:hover{border-color:var(--tur);color:var(--tur)}
 .kpi b{color:var(--tur)}
 @keyframes sale{from{transform:translate3d(0,14px,0)}to{transform:none}}
+/* === tema «Onda viva» (17/12, scelto da Luigi) === */
+:root{color-scheme:dark;--bg:#061B29;--card:rgba(255,255,255,.075);--ink:#EAF7F8;--mute:#A9C6CC;--soft:#7FA3AA;--line:rgba(255,255,255,.16);--brand:#1FB6C9;--tur:#7FE3EA;--sme:#2FBF85;--amb:#F6CF7E;--amb2:#F6CF7E;--laser:#FF6B57;--laser2:#E8402F;--tint:rgba(127,227,234,.10);--head:#04121C}
+html,body{background:#04121C!important}
+body{color:var(--ink)}
+.oceano{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(120% 80% at 70% 0%,#0E4A5C 0%,#06263A 45%,#04121C 100%)}
+.oceano .glow{position:absolute;left:var(--mx,70%);top:var(--my,18%);width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;background:radial-gradient(circle,rgba(63,209,218,.28),rgba(63,209,218,0) 65%);transition:left .5s ease-out,top .5s ease-out}
+.oceano .onde{position:absolute;left:0;right:0;bottom:0;height:46vh;animation:ov-swell 9s ease-in-out infinite}
+.oceano svg{position:absolute;bottom:0;left:0;width:200%}
+.oceano .o1{height:100%;animation:ov-drift 38s linear infinite}.oceano .o2{height:80%;animation:ov-drift 26s linear infinite}.oceano .o3{height:55%;animation:ov-drift 17s linear infinite reverse}
+@keyframes ov-drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes ov-swell{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.hd{background:rgba(4,18,28,.55)!important;border-bottom:1px solid rgba(255,255,255,.12)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.hd::after{background:linear-gradient(90deg,transparent,rgba(127,227,234,.6),transparent)!important;height:1px!important}
+.logo .ai,.logo b{background:linear-gradient(100deg,#FF4D3D,#FF8A78 35%,#FFE1DB 50%,#FF8A78 65%,#FF4D3D);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:ov-shine 6s linear infinite}
+@keyframes ov-shine{from{background-position:0% 50%}to{background-position:200% 50%}}
+.nav a{color:#CDEFF2!important}.nav a[aria-current]{background:rgba(159,231,238,.16)!important;color:#fff!important}
+/* vetro */
+.pc,.mbb,.dfa,.ltst,.kpi div,.tl button,.lav,.fg,.ex,.mbtabs button,.guida .gst li,.cf input,.cf select,.pimg,footer,.fg-p li,.fg-pd>div,.fg-d li,.fg-u li{background:rgba(255,255,255,.075)!important;border-color:rgba(255,255,255,.16)!important;color:var(--ink);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.pc,.mbb,.dfa,.ltst,.tl button,.lav{border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important}
+.tl button,.pc,.mbb,.dfa,.ltst{transition:transform .25s ease-out,background .25s,border-color .25s}
+.tl button:hover,.dfa:hover,.ltst:hover{transform:translateY(-3px) scale(1.01)!important;background:rgba(255,255,255,.14)!important;border-color:rgba(207,251,250,.55)!important}
+.mbtabs button.on,.btn[aria-pressed="true"]{background:#EAF7F8!important;color:#04121C!important;border-color:#EAF7F8!important}
+.mbtabs button.on i{color:#04121Caa!important}
+.btn{background:#EAF7F8;color:#04121C}.btn.dk{background:#EAF7F8!important;color:#04121C!important}.btn.alt{background:rgba(255,255,255,.08)!important;color:#EAF7F8!important;border:1px solid rgba(255,255,255,.22)!important}
+.bd{background:rgba(255,255,255,.1)!important;color:#CDEFF2!important}
+.bd.si{background:rgba(47,191,133,.18)!important;color:#8EF0C2!important}.bd.no{background:rgba(255,107,87,.18)!important;color:#FFB3A8!important}
+.bd.prov{background:rgba(47,191,133,.18)!important;color:#8EF0C2!important}.bd.lv-in-corso{background:rgba(246,207,126,.2)!important;color:#F6CF7E!important}
+.provato{background:rgba(47,191,133,.12)!important;color:var(--ink)!important;border-color:#2FBF85!important}.provato b{color:#8EF0C2!important}.provato small,.impl .in{color:var(--mute)!important}
+.warn{background:rgba(246,207,126,.16)!important;color:#F6E2B0!important}
+.vd.niente{background:rgba(255,255,255,.12)!important;color:#CDEFF2!important}
+.cambia{background:rgba(127,227,234,.10)!important}.cambia b{color:#7FE3EA!important}
+.mba,.sh a{color:#7FE3EA!important}
+.dfa h3,.ltst i{color:#F6CF7E!important}
+.dfa button,.mbo button,.mbo{border-color:rgba(255,255,255,.12)!important;color:var(--ink)!important}
+.mbo span,.dfa i{color:var(--mute)!important}
+#schA{background:#0A2433!important;color:var(--ink)}
+#sch{background:rgba(2,10,16,.7)!important}
+#sidenav{background:#061B29!important}
+#sidenav a:hover,#sidenav a[aria-current]{background:rgba(255,255,255,.08)!important}
+footer{background:rgba(4,18,28,.6)!important;color:var(--mute)}
+.impl.on{border-color:#EAF7F8!important}
+.lav{border:2px solid rgba(255,255,255,.3)!important}
+/* titolo che rotola */
+.mind .tick{margin:0 0 6px;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(34px,5vw,64px);font-weight:800;letter-spacing:-.035em;line-height:1.1;max-width:none}
+.roll{display:inline-block;height:1.3em;overflow:hidden;vertical-align:-.27em}
+.roll>span{display:flex;flex-direction:column;animation:ov-roll 10s cubic-bezier(.7,0,.2,1) infinite}
+.roll>span>span{display:block;height:1.3em;line-height:1.3em}
+@keyframes ov-roll{0%,18%{transform:translateY(0)}25%,43%{transform:translateY(-1.3em)}50%,68%{transform:translateY(-2.6em)}75%,93%{transform:translateY(-3.9em)}100%{transform:translateY(-5.2em)}}
+.mind .mq{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;color:#9FE7EE;font-size:clamp(18px,2vw,22px)}
+/* arrivo delle notizie e inclinazione */
+.tl li{animation:ov-fly .8s cubic-bezier(.2,.8,.2,1) both}
+.tl li:nth-child(2){animation-delay:.06s}.tl li:nth-child(3){animation-delay:.12s}.tl li:nth-child(4){animation-delay:.18s}.tl li:nth-child(5){animation-delay:.24s}.tl li:nth-child(n+6){animation-delay:.3s}
+@keyframes ov-fly{from{opacity:0;transform:translate3d(var(--fx,-60px),40px,0) rotate(var(--fr,-4deg)) scale(.92)}to{opacity:1;transform:none}}
+.tl li:nth-child(even){--fx:60px;--fr:4deg}
+.hero .hp{transform:perspective(1200px) rotateX(calc(var(--py,0) * -4deg)) rotateY(calc(var(--px,0) * 6deg));transition:transform .3s ease-out;transform-style:preserve-3d}
+@media (prefers-reduced-motion: reduce){.oceano .onde,.oceano svg,.roll>span,.tl li,.logo .ai,.logo b{animation:none!important}.hero .hp{transform:none}.oceano .glow{transition:none}}
+.logo .oc{color:#9FE7EE!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mind .roll,.mind .roll span{font-size:inherit!important;color:inherit;white-space:nowrap}
+.mind .roll>span>span{color:var(--c)}
+body{background:transparent!important}
+.sband{background:linear-gradient(120deg,rgba(20,112,122,.55),rgba(23,122,80,.55))!important;border:1px solid rgba(127,227,234,.3);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.toast{background:#EAF7F8!important;color:#04121C!important}.toast:not(.v){visibility:hidden}
+.fg-pd .on h4,.fg .on h4{color:#FF8A78!important}
+@media (max-width:700px){.oceano .onde{height:26vh}.oceano .glow{width:380px;height:380px;margin:-190px 0 0 -190px}}
 </style>
 </head>
 <body>
+<div class="oceano" aria-hidden="true"><div class="glow"></div><div class="onde">
+<svg class="o1" viewBox="0 0 2880 460" preserveAspectRatio="none"><path d="M0 120 C240 60 480 60 720 120 S1200 180 1440 120 S1920 60 2160 120 S2640 180 2880 120 V460 H0Z" fill="#1B7F95" fill-opacity=".35"/></svg>
+<svg class="o2" viewBox="0 0 2880 460" preserveAspectRatio="none"><path d="M0 150 C180 90 360 90 540 150 S900 210 1080 150 S1260 90 1440 150 S1620 210 1800 150 S2160 90 2340 150 S2700 210 2880 150 V460 H0Z" fill="#127A8F" fill-opacity=".45"/><path d="M0 150 C180 90 360 90 540 150 S900 210 1080 150 S1260 90 1440 150 S1620 210 1800 150 S2160 90 2340 150 S2700 210 2880 150" fill="none" stroke="#CFFBFA" stroke-opacity=".5" stroke-width="2"/></svg>
+<svg class="o3" viewBox="0 0 2880 460" preserveAspectRatio="none"><path d="M0 180 C120 140 240 140 360 180 S600 220 720 180 S960 140 1080 180 S1320 220 1440 180 S1680 140 1800 180 S2040 220 2160 180 S2400 140 2520 180 S2760 220 2880 180 V460 H0Z" fill="#04121C" fill-opacity=".7"/></svg>
+</div></div>
 <header class="hd"><div class="w">
-<a class="logo" href="#home" aria-label="wAIves of change"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 34q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#FF4D3D" stroke-width="11" stroke-linecap="round"/><path d="M10 62q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/><path d="M10 90q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#B7B8C0" stroke-width="11" stroke-linecap="round"/></svg><span class="lw"><span>w<span style="color:#FF4D3D">AI</span>ves</span><em class="oc" aria-hidden="true"><span>o</span><span>f</span><span>&nbsp;</span><span>c</span><span>h</span><span>a</span><span>n</span><span>g</span><span>e</span></em></span></a>
+<a class="logo" href="#home" aria-label="wAIves of change"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 34q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#FF4D3D" stroke-width="11" stroke-linecap="round"/><path d="M10 62q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/><path d="M10 90q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#B7B8C0" stroke-width="11" stroke-linecap="round"/></svg><span class="lw"><span>w<span class="ai" style="color:#FF4D3D">AI</span>ves</span><em class="oc" aria-hidden="true"><span>o</span><span>f</span><span>&nbsp;</span><span>c</span><span>h</span><span>a</span><span>n</span><span>g</span><span>e</span></em></span></a>
 <nav class="nav" id="nav" aria-label="Sezioni"></nav>
 <button class="ib s" id="sbtn" type="button" aria-label="Cerca e menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 </div></header>
@@ -382,7 +452,7 @@ document.addEventListener("scroll",e=>{if(e.target&&e.target.id==="mbt"){const i
 function home(){
  const vs=D.voci.filter(fit),F=D.filtro,top=prima(vs).slice(0,8),ids=new Set(top.map(v=>v.id));
  const rest=recent(vs.filter(v=>!ids.has(v.id))).slice(0,8);
- return `${ritardo()}<section class="w mind"><p>${esc(mind())}</p><span>${esc(agg())}</span></section>
+ return `${ritardo()}<section class="w mind"><div><p class="tick">Cosa c'è da <span class="roll" aria-hidden="true"><span><span style="--c:#FF8A78">fare</span><span style="--c:#8FB8FF">provare</span><span style="--c:#FFC46B">proteggerti</span><span style="--c:#7FF3D8">scoprire</span><span style="--c:#FF8A78">fare</span></span></span><span class="sr">fare, provare, proteggerti, scoprire</span></p><p class="mq">${esc(mind())}</p></div><span>${esc(agg())}</span></section>
  <section class="w hero"><div class="hp">${pila(top)}</div>
  <aside class="hs">${latest()}
  ${dafare(vs)}
@@ -670,6 +740,10 @@ document.addEventListener("click", async e => {
   } catch (x) { paint(id, "Salvato solo su questo dispositivo."); }
 });
 if (desktop?.tray && desktop?.window) app(); else offer();
+</script>
+<script>
+(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;let r=0,x=0,y=0;const d=document.documentElement;
+addEventListener("pointermove",e=>{x=e.clientX;y=e.clientY;if(r)return;r=requestAnimationFrame(()=>{r=0;d.style.setProperty("--mx",x+"px");d.style.setProperty("--my",y+"px");d.style.setProperty("--px",(x/innerWidth-.5).toFixed(3));d.style.setProperty("--py",(y/innerHeight-.5).toFixed(3))})},{passive:true})})();
 </script>
 </body>
 </html>
