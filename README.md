@@ -10,6 +10,7 @@ Il repository è **pubblico**: qui c'è solo quello che va anche sulla pagina pu
 | `data.json` | Le ultime 12 notizie per il widget | Il motore di WAIves, da solo, alle 6:20, 14:20 e 20:20 (non modificarlo a mano) |
 | `widget/tema.json` | Il design del widget: colori, scritte, nomi e colori delle categorie | Francesco e Luigi |
 | `widget/widget.js` | Il codice del widget, uguale per l'edizione personale e quella pubblica | Francesco e Luigi |
+| `pagina/index.html` | La pagina WAIves (design, disposizione, testi fissi), uguale per la pagina di lavoro e quella pubblica | Francesco e Luigi |
 
 ## Cambiare il design
 
@@ -19,6 +20,14 @@ Il repository è **pubblico**: qui c'è solo quello che va anche sulla pagina pu
   - I colori sono nel formato `#RRGGBB`. Un valore sbagliato viene ignorato e resta quello di base.
   - Tieni le due edizioni ben diverse: il personale e il pubblico non vanno confusi.
 - **Struttura** (un pezzo nuovo, un'altra disposizione): modifica `widget/widget.js`. La riga `const PUB = false;` vale per l'edizione personale; il widget pubblico usa lo stesso file con `const PUB = true;`. I due widget di Luigi vengono aggiornati in automatico; il proprio widget ognuno lo aggiorna chiedendolo al suo Claude.
+
+## Cambiare la pagina WAIves
+
+- Modifica `pagina/index.html` e fai il commit su `main`. Ogni ora (dalle 7 alle 23) un'attività di Luigi controlla il repository: se il file è cambiato, lo porta sulla pagina di lavoro e su quella pubblica. Le pagine aperte si ricaricano da sole.
+- Le notizie non stanno qui: la pagina le legge dal file `novita.json` che il motore aggiorna alle 6, 14 e 20. Non scriverle dentro l'HTML.
+- La pagina pubblica usa lo stesso file: il codice controlla `window.WAIVES_PUB` per nascondere l'area privata (lavori, voti, «Implementa nel brain», app Mac). Lascia quei controlli dove sono.
+- Regole delle pagine Claude: niente script o immagini da altri siti (sono bloccati), tutto nel file.
+- Se una modifica rompe la pagina, basta un commit che la sistema: all'ora successiva torna a posto.
 
 ## Aggiungere il widget sul proprio iPhone
 
