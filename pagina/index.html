@@ -347,14 +347,19 @@ body{background:transparent!important}
 .toast{background:#EAF7F8!important;color:#04121C!important}.toast:not(.v){visibility:hidden}
 .fg-pd .on h4,.fg .on h4{color:#FF8A78!important}
 @media (max-width:700px){.oceano .onde{height:26vh}.oceano .glow{width:380px;height:380px;margin:-190px 0 0 -190px}}
+/* sfondo «Luce sott'acqua» (18/12, scelto da Luigi) */
+.oceano .luce{position:absolute;inset:-10%}
+.oceano .luce svg{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;will-change:transform}
+.oceano .luce .c1{opacity:.42;animation:lu1 26s ease-in-out infinite alternate}
+.oceano .luce .c2{opacity:.22;animation:lu2 34s ease-in-out infinite alternate}
+.oceano .luce .fondo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,18,28,0) 0%,rgba(4,18,28,.35) 55%,rgba(4,18,28,.88) 100%)}
+@keyframes lu1{from{transform:translate3d(-2%,-1%,0) scale(1.04)}to{transform:translate3d(2%,1.5%,0) scale(1.1)}}
+@keyframes lu2{from{transform:translate3d(2%,1%,0) scale(1.12) rotate(2deg)}to{transform:translate3d(-2%,-2%,0) scale(1.05) rotate(-1deg)}}
+@media (prefers-reduced-motion: reduce){.oceano .luce svg{animation:none!important}}
 </style>
 </head>
 <body>
-<div class="oceano" aria-hidden="true"><div class="glow"></div><div class="onde">
-<svg class="o1" viewBox="0 0 2880 460" preserveAspectRatio="none"><path d="M0 120 C240 60 480 60 720 120 S1200 180 1440 120 S1920 60 2160 120 S2640 180 2880 120 V460 H0Z" fill="#1B7F95" fill-opacity=".35"/></svg>
-<svg class="o2" viewBox="0 0 2880 460" preserveAspectRatio="none"><path d="M0 150 C180 90 360 90 540 150 S900 210 1080 150 S1260 90 1440 150 S1620 210 1800 150 S2160 90 2340 150 S2700 210 2880 150 V460 H0Z" fill="#127A8F" fill-opacity=".45"/><path d="M0 150 C180 90 360 90 540 150 S900 210 1080 150 S1260 90 1440 150 S1620 210 1800 150 S2160 90 2340 150 S2700 210 2880 150" fill="none" stroke="#CFFBFA" stroke-opacity=".5" stroke-width="2"/></svg>
-<svg class="o3" viewBox="0 0 2880 460" preserveAspectRatio="none"><path d="M0 180 C120 140 240 140 360 180 S600 220 720 180 S960 140 1080 180 S1320 220 1440 180 S1680 140 1800 180 S2040 220 2160 180 S2400 140 2520 180 S2760 220 2880 180 V460 H0Z" fill="#04121C" fill-opacity=".7"/></svg>
-</div></div>
+<div class="oceano" aria-hidden="true"><div class="glow"></div><div class="luce"><svg class="c1" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><filter id="cau1" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="3" seed="4"/><feColorMatrix type="luminanceToAlpha"/><feComponentTransfer><feFuncA type="table" tableValues="0 0 0 0 .9 0 0 0 .7 0 0 0 0"/></feComponentTransfer><feGaussianBlur stdDeviation=".8"/><feColorMatrix type="matrix" values="0 0 0 0 .62  0 0 0 0 .93  0 0 0 0 .95  0 0 0 1 0"/></filter><rect width="1600" height="1000" filter="url(#cau1)"/></svg><svg class="c2" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><filter id="cau2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.011" numOctaves="3" seed="9"/><feColorMatrix type="luminanceToAlpha"/><feComponentTransfer><feFuncA type="table" tableValues="0 0 0 0 .9 0 0 0 .7 0 0 0 0"/></feComponentTransfer><feGaussianBlur stdDeviation=".8"/><feColorMatrix type="matrix" values="0 0 0 0 .62  0 0 0 0 .93  0 0 0 0 .95  0 0 0 1 0"/></filter><rect width="1600" height="1000" filter="url(#cau2)"/></svg><i class="fondo"></i></div></div>
 <header class="hd"><div class="w">
 <a class="logo" href="#home" aria-label="wAIves of change"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 34q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#FF4D3D" stroke-width="11" stroke-linecap="round"/><path d="M10 62q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/><path d="M10 90q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#B7B8C0" stroke-width="11" stroke-linecap="round"/></svg><span class="lw"><span>w<span class="ai" style="color:#FF4D3D">AI</span>ves</span><em class="oc" aria-hidden="true"><span>o</span><span>f</span><span>&nbsp;</span><span>c</span><span>h</span><span>a</span><span>n</span><span>g</span><span>e</span></em></span></a>
 <nav class="nav" id="nav" aria-label="Sezioni"></nav>
