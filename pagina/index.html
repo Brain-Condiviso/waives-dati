@@ -237,7 +237,7 @@ h1,h2,h3,h4{font-family:var(--FH);letter-spacing:-.02em;font-weight:600}h1,h2{fo
 .dots i{border-radius:2px}.dots i.on{background:var(--brand)}
 .mbtabs button{border:1px solid var(--line)}.mbtabs button.on{background:var(--brand);border-color:var(--brand)}
 .bd.new{background:var(--brand)}.s5 .n{color:var(--brand)}
-.logo .oc{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:.8em;letter-spacing:.01em;color:#E9C77B;margin-left:.32em}@media(max-width:380px){.logo .oc{display:none}}
+.logo .lw{display:flex;flex-direction:column;line-height:1}.logo .oc{display:block;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:.5em;letter-spacing:.02em;color:#E9C77B;margin-top:2px;padding-left:1px}
 /* la pila scorre in orizzontale */
 .pila{height:440px;perspective:none;overflow:hidden;border-radius:12px}
 .pc{inset:0;height:auto;box-shadow:none;border:1px solid var(--line);filter:none!important;opacity:1;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
@@ -286,7 +286,7 @@ footer{background:rgba(255,255,255,.55)}
 </head>
 <body>
 <header class="hd"><div class="w">
-<a class="logo" href="#home" aria-label="WAIves of change"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 34q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#FF4D3D" stroke-width="11" stroke-linecap="round"/><path d="M10 62q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/><path d="M10 90q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#B7B8C0" stroke-width="11" stroke-linecap="round"/></svg><span>W<span style="color:#FF4D3D">AI</span>ves<em class="oc">of change</em></span></a>
+<a class="logo" href="#home" aria-label="WAIves of change"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 34q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#FF4D3D" stroke-width="11" stroke-linecap="round"/><path d="M10 62q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/><path d="M10 90q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#B7B8C0" stroke-width="11" stroke-linecap="round"/></svg><span class="lw"><span>W<span style="color:#FF4D3D">AI</span>ves</span><em class="oc">of change</em></span></a>
 <nav class="nav" id="nav" aria-label="Sezioni"></nav>
 <button class="ib s" id="sbtn" type="button" aria-label="Cerca e menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 </div></header>
@@ -318,7 +318,7 @@ const cat=v=>v.famiglia==="sicurezza"?"proteggiti":(K[v.categoria]||"mondo");
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-");
-const fd=d=>{const[y,m,g]=d.split("-").map(Number);return new Date(y,m-1,g).toLocaleDateString("it-IT",{day:"numeric",month:"long"})};
+const fdo=v=>fd(v.data)+(v.ora?" · ore "+v.ora:"");const fd=d=>{const[y,m,g]=d.split("-").map(Number);return new Date(y,m-1,g).toLocaleDateString("it-IT",{day:"numeric",month:"long"})};
 const svg=(k,cls="")=>`<svg viewBox="0 0 24 24" aria-hidden="true"${cls}>${ICO[k]}</svg>`;
 let D=null,prof="",cur=0,deck=[],ARCH=null,NOI={},LAV={},RQ={},CURID=null,DB=null;
 try{prof=localStorage.getItem("nai-prof")||""}catch(e){}
@@ -326,7 +326,7 @@ let NEW=new Set(),READ=new Set(),READT={},UID=null;try{READ=new Set(JSON.parse(l
 const trimT=()=>{const k=Object.keys(READT).sort((a,b)=>READT[b].localeCompare(READT[a]));k.slice(500).forEach(x=>delete READT[x]);return READT};
 const segnaLetta=id=>{READ.add(id);NEW.delete(id);READT[id]=new Date().toISOString();trimT();try{localStorage.setItem("waives-lette",JSON.stringify([...READ].slice(-500)));localStorage.setItem("waives-lette-t",JSON.stringify(READT));sessionStorage.setItem("seg-new",JSON.stringify([...NEW]))}catch(e){}if(DB&&UID)DB.doc("letti/"+UID).set({ids:[...READ].slice(-500),quando:READT,aggiornato:new Date().toISOString()}).catch(()=>{})};
 window.SEG={get D(){return D},get NEW(){return NEW}};
-const base=v=>`Ecco una novità sull'intelligenza artificiale:\n${v.titolo} · ${fd(v.data)} · ${v.fonte}\n${v.cosa} ${v.cambia||""}\n\n`;
+const base=v=>`Ecco una novità sull'intelligenza artificiale:\n${v.titolo} · ${fdo(v)} · ${v.fonte}\n${v.cosa} ${v.cambia||""}\n\n`;
 const adatta=v=>base(v)+`Aiutami a capire se e come mi serve.\nPrima fammi 3 domande brevi sul mio lavoro e su come uso l'AI oggi.\nPoi, in base alle mie risposte:\n1. dimmi se questa novità mi serve davvero o posso ignorarla;\n2. dammi 2 modi concreti per usarla nel mio caso;\n3. scrivimi il primo passo da fare oggi, in meno di 10 minuti.\nRispondi in italiano semplice.`;
 const link=q=>"https://claude.ai/new?q="+encodeURIComponent(q);
 const lab=v=>{const k=cat(v);return `<span class="lab"><b style="background:${C[k].c}">${svg(k)}${C[k].n}</b>${esc(v.modello)}</span>`};
@@ -340,7 +340,7 @@ function toast(t){const e=$("toast");e.textContent=t;e.classList.add("v");clearT
 const fit=v=>!prof||!v.esempi.length||v.esempi.some(x=>x.profilo===prof);
 const rank=a=>a.slice().sort((x,y)=>ORD.indexOf(cat(x))-ORD.indexOf(cat(y))||(y.forza||0)-(x.forza||0)||y.data.localeCompare(x.data));
 const prima=a=>{const t=Date.parse((D.aggiornato||new Date().toISOString()).slice(0,10)),fr=v=>cat(v)==="fare"&&(t-Date.parse(v.data))/864e5<=2?0:1;return a.slice().sort((x,y)=>(NEW.has(y.id)-NEW.has(x.id))||fr(x)-fr(y)||y.data.localeCompare(x.data)||ORD.indexOf(cat(x))-ORD.indexOf(cat(y))||(y.forza||0)-(x.forza||0))};
-const latest=()=>{const vs=D.voci.filter(v=>v.fonte);if(!vs.length)return "";const v=vs.slice().sort((a,b)=>(b.data+(b.ora||"")).localeCompare(a.data+(a.ora||""))||(b.forza||0)-(a.forza||0))[0];const [y,m,g]=v.data.split("-").map(Number);const dd=new Date(y,m-1,g).toLocaleDateString("it-IT",{day:"numeric",month:"short"});return `<a class="ltst" href="${esc(v.fonte)}" target="_blank" rel="noopener"><b>Latest news</b><span>${esc(dd)}${v.ora?" · "+esc(v.ora):""}</span><em>${esc(v.titolo)}</em><i>${esc(v.fonteNome||"Fonte")} ↗</i></a>`};
+const latest=()=>{const vs=D.voci.filter(v=>v.fonte);if(!vs.length)return "";const v=vs.slice().sort((a,b)=>(b.data+(b.ora||"")).localeCompare(a.data+(a.ora||""))||(b.forza||0)-(a.forza||0))[0];const [y,m,g]=v.data.split("-").map(Number);const dd=new Date(y,m-1,g).toLocaleDateString("it-IT",{day:"numeric",month:"short"});return `<a class="ltst" href="${esc(v.fonte)}" target="_blank" rel="noopener"><b>Latest news</b><span>${esc(dd)}${v.ora?" · ore "+esc(v.ora):""}</span><em>${esc(v.titolo)}</em><i>${esc(v.fonteNome||"Fonte")} ↗</i></a>`};
 const agg=()=>{const d=new Date(D.aggiornato||"");if(isNaN(d))return D.edizione||"";const oggi=new Date().toDateString()===d.toDateString();return "Aggiornata "+(oggi?"oggi":d.toLocaleDateString("it-IT",{day:"numeric",month:"long"}))+" alle "+d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})};
 const recent=a=>a.slice().sort((x,y)=>y.data.localeCompare(x.data)||(y.forza||0)-(x.forza||0));
 /* la pila */
@@ -368,8 +368,8 @@ const figBand=vs=>{const l=recent(vs.filter(v=>v.grafico)).slice(0,6);if(!l.leng
 const figCard=v=>`<button class="fcard" type="button" data-id="${esc(v.id)}">${lab(v)}<h3>${esc(v.titolo)}</h3>${fig(v,1)}</button>`;
 const mbanner=(k,vs)=>{const l=rank(vs.filter(v=>cat(v)===k));if(!l.length)return "";const v=l[0],o=l.slice(1,4);
  return `<article class="mbb" data-k="${k}" style="--k:${C[k].c}"><div class="mbl"><div class="mbh"><span class="ic" style="background:${C[k].c}">${svg(k)}</span><div><h2>${C[k].n}</h2><p>${C[k].h}</p></div></div>
- <button class="mbn" type="button" data-id="${esc(v.id)}"><span class="mbm">${fd(v.data)} · ${esc(v.fonteNome||v.modello||"")}</span><h3>${esc(v.titolo)}</h3><p>${esc(v.cambia||v.cosa)}</p><span class="btn dk">Apri la notizia</span></button>
- ${o.length?`<ul class="mbo">${o.map(x=>`<li><button type="button" data-id="${esc(x.id)}"><span>${fd(x.data)}</span>${esc(x.titolo)}</button></li>`).join("")}</ul>`:""}
+ <button class="mbn" type="button" data-id="${esc(v.id)}"><span class="mbm">${fdo(v)} · ${esc(v.fonteNome||v.modello||"")}</span><h3>${esc(v.titolo)}</h3><p>${esc(v.cambia||v.cosa)}</p><span class="btn dk">Apri la notizia</span></button>
+ ${o.length?`<ul class="mbo">${o.map(x=>`<li><button type="button" data-id="${esc(x.id)}"><span>${fdo(x)}</span>${esc(x.titolo)}</button></li>`).join("")}</ul>`:""}
  <a class="mba" href="#cat-${k}">Tutte le ${l.length} notizie di «${C[k].n}» →</a></div>
  <div class="mbr">${v.grafico?fig(v):`<span class="vis">${vis(v)}</span>`}</div></article>`};
 const mbands=vs=>{const ks=ORD.filter(k=>vs.some(v=>cat(v)===k));if(!ks.length)return "";
@@ -392,13 +392,13 @@ function home(){
  ${settBand()}
  ${lavBand(vs)}
 
- ${rest.length?`<section class="w sec" id="s-altre"><div class="sh"><div class="t"><div><h2>Le altre notizie</h2><p>Dalla più recente.</p></div></div><a href="#tutte">Tutte (${vs.length}) →</a></div><ol class="tl">${rest.map(v=>`<li><button type="button" data-id="${esc(v.id)}"><span class="d">${fd(v.data)}</span><span class="th">${vis(v)}</span><span>${lab(v)}<h3>${esc(v.titolo)}</h3></span><span class="ar">→</span></button></li>`).join("")}</ol></section>`:""}`;
+ ${rest.length?`<section class="w sec" id="s-altre"><div class="sh"><div class="t"><div><h2>Le altre notizie</h2><p>Dalla più recente.</p></div></div><a href="#tutte">Tutte (${vs.length}) →</a></div><ol class="tl">${rest.map(v=>`<li><button type="button" data-id="${esc(v.id)}"><span class="d">${fdo(v)}</span><span class="th">${vis(v)}</span><span>${lab(v)}<h3>${esc(v.titolo)}</h3></span><span class="ar">→</span></button></li>`).join("")}</ol></section>`:""}`;
 }
 function areaPage(){const all=D.voci.concat(ARCH||[]),by=Object.fromEntries(all.map(v=>[v.id,v]));
  const con=Object.keys(READT).filter(id=>by[id]).sort((a,b)=>READT[b].localeCompare(READT[a])),senza=[...READ].filter(id=>by[id]&&!READT[id]);
  const giorno=q=>{const d=new Date(q),o=new Date();const y=new Date(o);y.setDate(o.getDate()-1);return d.toDateString()===o.toDateString()?"Oggi":d.toDateString()===y.toDateString()?"Ieri":d.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})};
  const gr={};con.forEach(id=>{const g=giorno(READT[id]);(gr[g]=gr[g]||[]).push(id)});
- const row=(id,t)=>{const v=by[id];return `<li><button type="button" data-id="${esc(id)}"><span class="d">${t?esc(new Date(t).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})):fd(v.data)}</span><span class="th">${vis(v)}</span><span>${lab(v)}<h3>${esc(v.titolo)}</h3></span><span class="ar">→</span></button></li>`};
+ const row=(id,t)=>{const v=by[id];return `<li><button type="button" data-id="${esc(id)}"><span class="d">${t?esc(new Date(t).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})):fdo(v)}</span><span class="th">${vis(v)}</span><span>${lab(v)}<h3>${esc(v.titolo)}</h3></span><span class="ar">→</span></button></li>`};
  const fare=D.voci.filter(v=>cat(v)==="fare"&&!READ.has(v.id)).length;
  return `<section class="w pg"><h1>La mia area</h1><p class="dsc">Le notizie che hai aperto, dall'ultima letta. ${window.WAIVES_PUB?"Restano solo su questo dispositivo.":"Si allineano tra pagina, widget e Mac."}</p>
  <div class="kpi"><div><b>${READ.size}</b><span>lette</span></div><div><b>${NEW.size}</b><span>nuove da leggere</span></div><div><b>${fare}</b><span>da fare non lette</span></div></div></section>
@@ -411,7 +411,7 @@ function catPage(k){const l=rank(D.voci.filter(v=>fit(v)&&cat(v)===k));
  return `<section class="w pg">${head(k,l.length,false).replace('<h2>','<h1 style="font-size:clamp(36px,5vw,56px)">').replace('</h2>','</h1>')}
  <div style="max-width:860px;margin:10px 0 50px">${pila(l)}</div><div class="row">${l.map(card).join("")}</div></section>`}
 function archPage(){const l=ARCH;return `<section class="w pg"><h1>Archivio</h1><p class="dsc">Le notizie con più di ${D.archivio_dopo_giorni||30} giorni, divise per categoria come in prima pagina. Si aprono e funzionano come le altre.</p>${l.length?"":`<p class="empty">Ancora vuoto: le notizie arrivano qui dopo ${D.archivio_dopo_giorni||30} giorni.</p>`}</section>${ORD.map(k=>{const x=recent(l.filter(v=>cat(v)===k));return x.length?`<section class="w sec">${head(k,x.length,false)}<div class="row${x.length===2?" r2":""}">${x.map(card).join("")}</div></section>`:""}).join("")}`}
-function tutte(list,t,d){return `<section class="w pg"><h1>${t}</h1><p class="dsc">${d}</p>${list.length?`<ol class="tl">${list.map(v=>`<li><button type="button" data-id="${esc(v.id)}"><span class="d">${fd(v.data)}</span><span class="th">${vis(v)}</span><span>${lab(v)}<h3>${esc(v.titolo)}</h3></span><span class="ar">→</span></button></li>`).join("")}</ol>`:`<p class="empty">Nessun risultato.</p>`}</section>`}
+function tutte(list,t,d){return `<section class="w pg"><h1>${t}</h1><p class="dsc">${d}</p>${list.length?`<ol class="tl">${list.map(v=>`<li><button type="button" data-id="${esc(v.id)}"><span class="d">${fdo(v)}</span><span class="th">${vis(v)}</span><span>${lab(v)}<h3>${esc(v.titolo)}</h3></span><span class="ar">→</span></button></li>`).join("")}</ol>`:`<p class="empty">Nessun risultato.</p>`}</section>`}
 const ST={"da-iniziare":"Da iniziare","in-corso":"In corso","fatto":"Fatto","non-serve":"Non ci serve"};
 const fdt=q=>{const d=new Date(q);return isNaN(d)?"":d.toLocaleDateString("it-IT",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})};
 const sess=(v,N)=>{const pl=N.piano||N.passi||[];return `Lavoriamo alla novità "${v.titolo}" (${v.fonte}), arrivata da Segnale (id: ${v.id}).
@@ -464,7 +464,7 @@ function openS(id){
  const v=D.voci.concat(ARCH||[]).find(x=>x.id===id);if(!v)return;P.length=0;CURID=id;const N=NOI[id];segnaLetta(id);
  const ex=v.esempi.map(x=>{const i=P.push(base(v)+x.prompt)-1;return `<div class="ex${prof===x.profilo?" on":""}"><div class="p">${esc(D.profili[x.profilo])}</div><p>${esc(x.testo)}</p><details class="pr"${innerWidth>640?" open":""}><summary>Il prompt che userai</summary><pre>${esc(P[i])}</pre></details><div class="btns"><a class="btn" href="${link(P[i])}" target="_blank" rel="noopener">Apri in Claude</a><button class="btn alt" data-copy="${i}" type="button">Copia</button></div></div>`}).join("");
  const ia=P.push(adatta(v))-1;
- $("schA").innerHTML=`<button class="btn alt x" type="button" data-close>Chiudi</button><div class="vis">${vis(v)}</div><div class="in">${lab(v)}<h2>${esc(v.titolo)}</h2><p class="dtl">${fd(v.data)} · ${esc(v.fonteNome)}</p>${badges(v)}
+ $("schA").innerHTML=`<button class="btn alt x" type="button" data-close>Chiudi</button><div class="vis">${vis(v)}</div><div class="in">${lab(v)}<h2>${esc(v.titolo)}</h2><p class="dtl">${fdo(v)} · ${esc(v.fonteNome)}</p>${badges(v)}
  ${fig(v)}<p>${esc(v.cosa)}</p>${v.cambia?`<div class="cambia"><b>Come cambia per te</b>${esc(v.cambia)}</div>`:""}${prov(v)}${v.disponibile?`<p class="dtl">Per chi: ${esc(v.disponibile)}</p>`:""}
  ${v.passi?`<p class="lbl">Come si fa</p><ol class="passi">${v.passi.map(x=>typeof x==="string"?`<li>${esc(x)}</li>`:`<li>${esc(x.testo)}${x.img?`<figure class="pimg"><img src="${esc(x.img)}" alt="${esc(x.testo)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${esc(x.credito||"Schermata: "+v.fonteNome)}</figcaption></figure>`:""}</li>`).join("")}</ol>`:""}
  ${N?`<div class="noi"><span class="vd ${esc(N.verdetto)}">${({fare:"Per noi: da fare",provare:"Per noi: da provare",niente:"Per noi: niente da fare"})[N.verdetto]||"Per noi"}</span><p style="margin:0 0 8px"><b>Come usarla nelle nostre sessioni.</b> ${esc(N.uso)}</p>${(N.passi||[]).length?`<ol class="passi">${N.passi.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}</div>`:""}
@@ -500,7 +500,7 @@ function cercaPage(){const mods=[...new Set(allV().map(v=>v.modello))].sort(),r=
  <select id="cme" aria-label="Mese"><option value="">Tutti i mesi</option>${mesi().map(m=>`<option value="${m}"${SQ.mese===m?" selected":""}>${esc(nmese(m))}</option>`).join("")}</select>
  <select id="cca" aria-label="Categoria"><option value="">Tutte le categorie</option>${ORD.map(k=>`<option value="${k}"${SQ.cat===k?" selected":""}>${C[k].n}</option>`).join("")}</select></form>
  <p class="dsc" id="cn">${r.length===1?"1 notizia":r.length+" notizie"}</p><div id="cr">${righe(r)}</div></section>`}
-function righe(list){return list.length?`<ol class="tl">${list.map(v=>`<li><button type="button" data-id="${esc(v.id)}"><span class="d">${fd(v.data)}</span><span class="th">${vis(v)}</span><span>${lab(v)}<h3>${esc(v.titolo)}</h3></span><span class="ar">→</span></button></li>`).join("")}</ol>`:`<p class="empty">Nessuna notizia trovata. Prova con meno filtri.</p>`}
+function righe(list){return list.length?`<ol class="tl">${list.map(v=>`<li><button type="button" data-id="${esc(v.id)}"><span class="d">${fdo(v)}</span><span class="th">${vis(v)}</span><span>${lab(v)}<h3>${esc(v.titolo)}</h3></span><span class="ar">→</span></button></li>`).join("")}</ol>`:`<p class="empty">Nessuna notizia trovata. Prova con meno filtri.</p>`}
 function cercaAgg(){SQ.q=$("cq").value;SQ.ai=$("cai").value;SQ.mese=$("cme").value;SQ.cat=$("cca").value;const r=cercaRes();$("cn").textContent=r.length===1?"1 notizia":r.length+" notizie";$("cr").innerHTML=righe(r)}
 document.addEventListener("input",e=>{if(e.target.closest("#cf"))cercaAgg()});
 document.addEventListener("submit",e=>{if(e.target.id==="cf"){e.preventDefault();cercaAgg()}});
@@ -515,7 +515,7 @@ const settBand=()=>{const {l}=settimana();if(!l.length)return "";return `<sectio
 
 /* 8. linea del tempo per ogni AI */
 function linea(list,t,d){const by={};list.forEach(v=>(by[v.data.slice(0,7)]=by[v.data.slice(0,7)]||[]).push(v));
- return `<section class="w pg"><h1>${t}</h1><p class="dsc">${d}</p><div class="lt">${Object.keys(by).sort().reverse().map(m=>`<h2>${esc(nmese(m))}</h2>${by[m].map(v=>`<button type="button" class="lti" data-id="${esc(v.id)}"><i style="background:${C[cat(v)].c}"></i><span class="d">${fd(v.data)}${v.ora?" · "+esc(v.ora):""}</span><span class="c" style="color:${C[cat(v)].c}">${C[cat(v)].n}</span><h3>${esc(v.titolo)}</h3></button>`).join("")}`).join("")||`<p class="empty">Ancora nessuna notizia.</p>`}</div></section>`}
+ return `<section class="w pg"><h1>${t}</h1><p class="dsc">${d}</p><div class="lt">${Object.keys(by).sort().reverse().map(m=>`<h2>${esc(nmese(m))}</h2>${by[m].map(v=>`<button type="button" class="lti" data-id="${esc(v.id)}"><i style="background:${C[cat(v)].c}"></i><span class="d">${fdo(v)}</span><span class="c" style="color:${C[cat(v)].c}">${C[cat(v)].n}</span><h3>${esc(v.titolo)}</h3></button>`).join("")}`).join("")||`<p class="empty">Ancora nessuna notizia.</p>`}</div></section>`}
 function lineePage(){const mods=[...new Set(allV().map(v=>v.modello))];const st=mods.map(m=>({m,l:recent(allV().filter(v=>v.modello===m))})).sort((a,b)=>b.l[0].data.localeCompare(a.l[0].data));
  return `<section class="w pg"><h1>Linee del tempo</h1><p class="dsc">Ogni AI con le sue novità in fila, dalla più recente.</p><div class="lg">${st.map(x=>`<a class="lgc" href="#modello-${slug(x.m)}"><b>${esc(x.m)}</b><span>${x.l.length===1?"1 novità":x.l.length+" novità"} · ultima il ${fd(x.l[0].data)}</span><div class="dots2">${x.l.slice(0,12).reverse().map(v=>`<i style="background:${C[cat(v)].c}" title="${esc(v.titolo)}"></i>`).join("")}</div><em>${esc(x.l[0].titolo)}</em></a>`).join("")}</div></section>`}
 
