@@ -1,5 +1,5 @@
-// WAIves: le notizie AI della pagina WAIves, nello stile "Strati" (pila di carte in alto, accenno della notizia sotto).
-// Un solo codice per due edizioni: PUB = false e' la WAIves personale di Luigi, PUB = true la WAIves pubblica.
+// wAIves: le notizie AI della pagina wAIves, nello stile "Strati" (pila di carte in alto, accenno della notizia sotto).
+// Un solo codice per due edizioni: PUB = false e' la wAIves personale di Luigi, PUB = true la wAIves pubblica.
 // Il design (colori, scritte, nomi delle categorie) sta in widget/tema.json nel repository Brain-Condiviso/waives-dati:
 // il widget lo rilegge a ogni aggiornamento, quindi una modifica li' arriva a tutti i widget.
 const PUB = false;
@@ -44,9 +44,9 @@ const t = (s, font, weight, o = {}) => Text(String(s), { font, weight, color: IN
 const second = (s, font = 13, o = {}) => t(s, font, "regular", { color: GRAY, ...o });
 const text = v => (typeof v === "string" ? v.trim() : "");
 const sayDate = (iso, locale) => { const [y, m, d] = iso.split("-").map(Number); return y ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d))) : ""; };
-// The logo of WAIves: three waves, the top one laser red.
+// The logo of wAIves: three waves, the top one laser red.
 const wave = (c, w) => Path({ d: [["M", 0.06, 0.5], ["Q", 0.185, 0.1, 0.31, 0.5], ["Q", 0.435, 0.9, 0.56, 0.5], ["Q", 0.685, 0.1, 0.81, 0.5], ["Q", 0.9, 0.79, 0.94, 0.62]], stroke: c, lineWidth: Math.max(2, w * 0.08), lineCap: "round", width: w, height: w * 0.14 });
-const logo = (w = 24) => VStack({ spacing: w * 0.04, width: w + 6, height: w * 0.5 + 6, label: "WAIves" }, wave(RED, w), wave(INK, w), wave(LAYER2, w));
+const logo = (w = 24) => VStack({ spacing: w * 0.04, width: w + 6, height: w * 0.5 + 6, label: "wAIves" }, wave(RED, w), wave(INK, w), wave(LAYER2, w));
 // The red dot: a new news item not read yet. Tapping it marks the item as read.
 const key = v => v.u + "|" + v.t;
 const dot = v => Button({ action: "leggi", args: { k: key(v) }, style: "plain", hidden: !v.n, width: 32, height: 32, label: "Segna come letta: " + v.t },
@@ -117,7 +117,7 @@ widget = {
     const item = v => VStack({ spacing: 12, height: rh, ...LEFT, frameAlign: "topLeading" },
       Link(href(v), stack(v)),
       HStack({ spacing: 4, ...LEFT, align: "top" },
-        Link(href(v), second(v.c || "Apri la notizia sulla pagina WAIves.", 15, { lineLimit: xl ? 5 : 4, ...LEFT })),
+        Link(href(v), second(v.c || "Apri la notizia sulla pagina wAIves.", 15, { lineLimit: xl ? 5 : 4, ...LEFT })),
         VStack({ spacing: 4, width: 32 }, PUB ? null : Link(v.i ? PAGE + "#implementa-" + encodeURIComponent(v.i) : PAGE,
           Icon("lightning", { font: 17, style: "fill", color: INK, width: 32, height: 32, background: CARD, clip: "circle", label: "Implementa nel brain" })), dot(v))),
       xl ? VStack({ spacing: 8, ...LEFT, padding: { top: 4 } }, second("Dopo", 13, { ...LEFT }),

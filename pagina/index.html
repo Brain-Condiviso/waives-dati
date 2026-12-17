@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WAIves of change</title>
+<title>wAIves of change</title>
 <script src="modo.js"></script>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["menu-bar"]}</script>
-<meta name="claude:search" content="WAIves (onde di cambiamento sull'AI) è un sito delle novità vere sull'intelligenza artificiale (Claude, ChatGPT, Gemini e altri), solo da fonti ufficiali. Si apre con un carosello di notizie da scorrere in orizzontale, una alla volta, poi sezioni per categoria con nomi chiari (Nuove notizie dall'ultima visita, Devi fare qualcosa, Nuove cose da provare, Lavora meglio, Nuove AI, Proteggiti, Il mondo dell'AI) e Tutte le notizie in ordine dal più recente. Ogni notizia si apre con cosa cambia per te, esempi e il prompt visibile da aprire in Claude. Le notizie si scorrono anche con due dita sul trackpad. Stile sobrio da sito istituzionale: fondo sfumato tra azzurro nebbia e avorio, intestazione blu scuro, dettagli in ambra, turchese e verde smeraldo e colori tenui per le categorie.">
+<meta name="claude:search" content="wAIves (onde di cambiamento sull'AI) è un sito delle novità vere sull'intelligenza artificiale (Claude, ChatGPT, Gemini e altri), solo da fonti ufficiali. Si apre con un carosello di notizie da scorrere in orizzontale, una alla volta, poi sezioni per categoria con nomi chiari (Nuove notizie dall'ultima visita, Devi fare qualcosa, Nuove cose da provare, Lavora meglio, Nuove AI, Proteggiti, Il mondo dell'AI) e Tutte le notizie in ordine dal più recente. Ogni notizia si apre con cosa cambia per te, esempi e il prompt visibile da aprire in Claude. Le notizie si scorrono anche con due dita sul trackpad. Stile sobrio da sito istituzionale: fondo sfumato tra azzurro nebbia e avorio, intestazione blu scuro, dettagli in ambra, turchese e verde smeraldo e colori tenui per le categorie.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
@@ -237,7 +237,7 @@ h1,h2,h3,h4{font-family:var(--FH);letter-spacing:-.02em;font-weight:600}h1,h2{fo
 .dots i{border-radius:2px}.dots i.on{background:var(--brand)}
 .mbtabs button{border:1px solid var(--line)}.mbtabs button.on{background:var(--brand);border-color:var(--brand)}
 .bd.new{background:var(--brand)}.s5 .n{color:var(--brand)}
-.logo .lw{display:flex;flex-direction:column;align-items:flex-end;line-height:1}.logo .oc{display:block;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:.5em;letter-spacing:.02em;color:#E9C77B;margin-top:2px;padding-right:1px}
+.logo .lw{display:flex;flex-direction:column;align-items:stretch;line-height:1}.logo .oc{display:flex;justify-content:space-between;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:.5em;letter-spacing:.02em;color:#E9C77B;margin-top:2px;padding:0 1px}
 /* la pila scorre in orizzontale */
 .pila{height:440px;perspective:none;overflow:hidden;border-radius:12px}
 .pc{inset:0;height:auto;box-shadow:none;border:1px solid var(--line);filter:none!important;opacity:1;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
@@ -286,14 +286,14 @@ footer{background:rgba(255,255,255,.55)}
 </head>
 <body>
 <header class="hd"><div class="w">
-<a class="logo" href="#home" aria-label="WAIves of change"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 34q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#FF4D3D" stroke-width="11" stroke-linecap="round"/><path d="M10 62q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/><path d="M10 90q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#B7B8C0" stroke-width="11" stroke-linecap="round"/></svg><span class="lw"><span>W<span style="color:#FF4D3D">AI</span>ves</span><em class="oc">of change</em></span></a>
+<a class="logo" href="#home" aria-label="wAIves of change"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 34q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#FF4D3D" stroke-width="11" stroke-linecap="round"/><path d="M10 62q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/><path d="M10 90q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#B7B8C0" stroke-width="11" stroke-linecap="round"/></svg><span class="lw"><span>w<span style="color:#FF4D3D">AI</span>ves</span><em class="oc" aria-hidden="true"><span>o</span><span>f</span><span>&nbsp;</span><span>c</span><span>h</span><span>a</span><span>n</span><span>g</span><span>e</span></em></span></a>
 <nav class="nav" id="nav" aria-label="Sezioni"></nav>
 <button class="ib s" id="sbtn" type="button" aria-label="Cerca e menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 </div></header>
 <div id="sto" aria-hidden="true" role="dialog" aria-label="Lettura veloce"></div>
 <div id="side" aria-hidden="true"><div class="sc" data-cs></div><nav id="sidenav" aria-label="Menu"></nav></div>
-<main id="main"><div class="w pg"><h1>WAIves</h1><p class="dsc">Carico le notizie…</p></div></main>
-<footer><div class="w" id="foot">Ogni notizia ha un link alla fonte ufficiale. Le immagini appartengono alle aziende indicate. <a href="#claude">Come uso Claude su WAIves?</a></div></footer>
+<main id="main"><div class="w pg"><h1>wAIves</h1><p class="dsc">Carico le notizie…</p></div></main>
+<footer><div class="w" id="foot">Ogni notizia ha un link alla fonte ufficiale. Le immagini appartengono alle aziende indicate. <a href="#claude">Come uso Claude su wAIves?</a></div></footer>
 <div id="sch" role="dialog" aria-modal="true" aria-label="Scheda della notizia"><article id="schA"></article></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -421,7 +421,7 @@ Piano:
 ${pl.map((x,i)=>`${i+1}. ${x}`).join("\n")}
 Idee per il brain: ${(N.brain||[]).map(b=>b.titolo).join("; ")}.
 Regole: leggi prima il CLAUDE.md del brain. Lavora un passo alla volta e chiedimi conferma prima di ogni modifica. Le modifiche al brain solo come proposta con la skill proponi.
-Alla fine della sessione (o se ci fermiamo a metà) usa la skill segnale-fine-sessione per aggiornare la pagina WAIves (ex Segnale). Se la skill non c'è ancora e hai gli strumenti claude-artifacts: db_get e poi db_write (merge) sull'artifact 394f7cb8-eaac-4425-a37e-49ccd3afe063, documento lavori/${v.id}, con pianoLink (link https al piano d'azione per implementare questa notizia; se non c'è ancora, crealo) e pianoTitolo, stato ("in-corso" o "fatto"), fatti (i numeri dei passi completati, contando da 1), note (la lista di prima più {quando, testo} con un riepilogo di 1-2 frasi) e aggiornato (ora ISO); se la scrittura viene fermata la prima volta, rimandala una volta. Se non li hai, chiudi con una sola riga così:
+Alla fine della sessione (o se ci fermiamo a metà) usa la skill segnale-fine-sessione per aggiornare la pagina wAIves (ex Segnale). Se la skill non c'è ancora e hai gli strumenti claude-artifacts: db_get e poi db_write (merge) sull'artifact 394f7cb8-eaac-4425-a37e-49ccd3afe063, documento lavori/${v.id}, con pianoLink (link https al piano d'azione per implementare questa notizia; se non c'è ancora, crealo) e pianoTitolo, stato ("in-corso" o "fatto"), fatti (i numeri dei passi completati, contando da 1), note (la lista di prima più {quando, testo} con un riepilogo di 1-2 frasi) e aggiornato (ora ISO); se la scrittura viene fermata la prima volta, rimandala una volta. Se non li hai, chiudi con una sola riga così:
 SEGNALE: stato=in-corso|fatto; passi=1,2; piano=https://...; riepilogo=...`};
 // "Implementa nel brain": a request in the db (richieste/<id>); the cloud implementer picks it up at its next run.
 const RQS={"in-coda":["In coda","Parte al prossimo giro dell'implementatore (7, 13 e 19)."],"in-corso":["In lavorazione","L'implementatore ci sta lavorando adesso."],"fatta":["Implementata ✓","È nel brain. Il risultato arriva in «L'abbiamo provato noi» dopo la misura."],"errore":["Non riuscita","L'implementatore ha trovato un problema: vedi la nota."]};
@@ -479,12 +479,12 @@ function openS(id){
  $("sch").classList.add("v");$("sch").scrollTop=0;window.SEGvote&&window.SEGvote(v.id);$("schA").querySelector(".x").focus();
 }
 const closeS=()=>{const was=CURID;$("sch").classList.remove("v");CURID=null;if(was&&!NEW.has(was))document.querySelectorAll(`[data-id="${CSS.escape(was)}"] .bd.new`).forEach(e=>e.remove())};
-function guida(){return `<div class="w pg guida"><h1>Come uso Claude su WAIves?</h1><p class="dsc">Ogni notizia ti dice cosa cambia. Con Claude la trasformi in qualcosa che fai davvero.</p>
+function guida(){return `<div class="w pg guida"><h1>Come uso Claude su wAIves?</h1><p class="dsc">Ogni notizia ti dice cosa cambia. Con Claude la trasformi in qualcosa che fai davvero.</p>
 <ol class="gst"><li><b>Apri una notizia</b><span>Tocca una carta della pila o una notizia in elenco.</span></li>
 <li><b>Scegli un esempio</b><span>In "Esempi pratici" trovi esempi per profilo, ognuno con il suo prompt già scritto. Lo leggi tutto prima di usarlo.</span></li>
 <li><b>Apri in Claude o copia</b><span>"Apri in Claude" apre Claude con il prompt già inserito: sei tu a premere invio. "Copia" lo mette negli appunti, da incollare dove vuoi.</span></li>
 <li><b>Adattala a te</b><span>Con "Adattala a me in Claude", Claude ti fa 3 domande sul tuo lavoro, poi ti dice se la notizia ti serve, come usarla e il primo passo da fare oggi.</span></li></ol>
-<h2>Consigli</h2><ul class="gtp"><li>Imposta il tuo profilo nel menu: le notizie e gli esempi utili per te vengono prima.</li><li>Con l'app Claude per Mac i pulsanti aprono direttamente l'app; altrimenti si apre claude.ai.</li><li>Claude non vede WAIves: tutto quello che serve è già nel prompt, compreso il link alla fonte.</li></ul>
+<h2>Consigli</h2><ul class="gtp"><li>Imposta il tuo profilo nel menu: le notizie e gli esempi utili per te vengono prima.</li><li>Con l'app Claude per Mac i pulsanti aprono direttamente l'app; altrimenti si apre claude.ai.</li><li>Claude non vede wAIves: tutto quello che serve è già nel prompt, compreso il link alla fonte.</li></ul>
 <p><a class="btn" href="#home">Torna alle notizie</a></p></div>`}
 
 /* 3. ricerca vera (notizie + archivio) */
@@ -544,7 +544,7 @@ function route(){
  else if(h==="cerca"){const q=(($("q")||{}).value||"").trim();if(q)SQ.q=q;html=conArch("cerca",cercaPage);if(html===null)return}
  else if(h==="settimana")html=settPage();
  else if(h==="linee"){html=conArch("linee",lineePage);if(html===null)return}
- else if(h==="lavori"){const all=D.voci.concat(ARCH||[]).filter(v=>NOI[v.id]);const o={"in-corso":0,"da-iniziare":1,"fatto":2,"non-serve":3};html=tutte(all.slice().sort((a,b)=>(o[(LAV[a.id]||{}).stato||"da-iniziare"]-o[(LAV[b.id]||{}).stato||"da-iniziare"])||b.data.localeCompare(a.data)),"I nostri lavori",Object.keys(NOI).length?"Prima i lavori in corso, poi quelli da iniziare, poi i fatti. Visibile solo a voi.":"Quest'area è visibile solo a chi gestisce WAIves.")}
+ else if(h==="lavori"){const all=D.voci.concat(ARCH||[]).filter(v=>NOI[v.id]);const o={"in-corso":0,"da-iniziare":1,"fatto":2,"non-serve":3};html=tutte(all.slice().sort((a,b)=>(o[(LAV[a.id]||{}).stato||"da-iniziare"]-o[(LAV[b.id]||{}).stato||"da-iniziare"])||b.data.localeCompare(a.data)),"I nostri lavori",Object.keys(NOI).length?"Prima i lavori in corso, poi quelli da iniziare, poi i fatti. Visibile solo a voi.":"Quest'area è visibile solo a chi gestisce wAIves.")}
  else if(h==="archivio"){if(ARCH===null){$("main").innerHTML=`<div class="w pg"><p class="empty">Carico l'archivio…</p></div>`;fetch("archivio.json",{cache:"no-store"}).then(r=>r.ok?r.json():{voci:[]}).catch(()=>({voci:[]})).then(a=>{ARCH=Array.isArray(a.voci)?a.voci:[];if(location.hash==="#archivio")route()});return}html=archPage()}
  else if(h.startsWith("cat-")&&C[h.slice(4)])html=catPage(h.slice(4));
  else if(h.startsWith("modello-")&&mods.find(m=>slug(m)===h.slice(8))){const m=mods.find(m=>slug(m)===h.slice(8));html=linea(recent(D.voci.concat(ARCH||[]).filter(v=>v.modello===m)),esc(m),`La linea del tempo di ${esc(m)}: tutte le sue novità, dalla più recente.`)}
@@ -560,7 +560,7 @@ function init(d){
  $("nav").innerHTML=`<a href="#home">In primo piano</a><a href="#nuove">Nuove notizie</a><a href="#tutte">Tutte le notizie</a><a href="#cat-fare">Devi fare qualcosa</a><a href="#area">La mia area</a>`;
  $("sidenav").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;letter-spacing:-.04em">Menu</b><button class="btn alt" type="button" data-cs>Chiudi</button></div>
  <form class="sb" id="sf" role="search"><label for="q" style="position:absolute;left:-9999px">Cerca una notizia</label><input id="q" type="search" placeholder="Cerca una notizia"><button class="btn dk" type="submit">Cerca</button></form>
- <h5>Leggi</h5><a href="#home">In primo piano</a><a href="#area">La mia area<span>${READ.size}</span></a><a href="#nuove">Nuove notizie<span>${NEW.size}</span></a><a href="#tutte">Tutte le notizie<span>${d.voci.length}</span></a><a href="#settimana">La settimana in 5 notizie</a><a href="#archivio">Archivio</a><a href="#linee">Linee del tempo</a><a href="#cerca">Cerca</a><a href="#claude">Come uso Claude su WAIves?</a>
+ <h5>Leggi</h5><a href="#home">In primo piano</a><a href="#area">La mia area<span>${READ.size}</span></a><a href="#nuove">Nuove notizie<span>${NEW.size}</span></a><a href="#tutte">Tutte le notizie<span>${d.voci.length}</span></a><a href="#settimana">La settimana in 5 notizie</a><a href="#archivio">Archivio</a><a href="#linee">Linee del tempo</a><a href="#cerca">Cerca</a><a href="#claude">Come uso Claude su wAIves?</a>
  <h5>Categorie</h5>${ORD.map(k=>`<a href="#cat-${k}"><i class="dt" style="background:${C[k].c}"></i>${C[k].n}<span>${n(v=>cat(v)===k)}</span></a>`).join("")}
  <h5>Per AI</h5>${mods.map(m=>`<a href="#modello-${slug(m)}">${esc(m)}<span>${n(v=>v.modello===m)}</span></a>`).join("")}
  <h5>Il tuo profilo</h5><label for="prof" style="font-size:14px;color:var(--mute);display:block;margin:0 12px 8px">Metti prima le notizie utili per:</label><select id="prof"><option value="">chiunque</option>${Object.entries(d.profili).map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join("")}</select>`;
@@ -597,7 +597,7 @@ fetch("novita.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json(
 }
 </script>
 <script type="module">
-// WAIves come app per Mac: icona, barra dei menu con le notizie, badge con le nuove, aggiornamento ogni 30 minuti.
+// wAIves come app per Mac: icona, barra dei menu con le notizie, badge con le nuove, aggiornamento ogni 30 minuti.
 const desktop = await window.claude?.use?.("desktop").catch(() => null);
 const wait = () => new Promise(r => { const t = setInterval(() => { if (window.SEG?.D) { clearInterval(t); r(); } }, 300); });
 const cut = (x, n) => x.length > n ? x.slice(0, n - 1) + "…" : x;
@@ -617,12 +617,12 @@ async function offer() {
   const f = document.getElementById("foot");
   if (st !== "available" && !(st === "installed" && desktop.install.open)) {
     const p = document.createElement("p"); p.style.cssText = "margin:14px 0 0;font-size:14px;color:var(--mute)";
-    p.textContent = "Vuoi WAIves come app sul Mac? Apri questa pagina nell'app Claude per Mac: in fondo trovi il pulsante Installa.";
+    p.textContent = "Vuoi wAIves come app sul Mac? Apri questa pagina nell'app Claude per Mac: in fondo trovi il pulsante Installa.";
     f.appendChild(p); return;
   }
   const b = document.createElement("button");
   b.className = "btn dk"; b.type = "button"; b.style.marginTop = "14px"; b.style.display = "block";
-  b.textContent = st === "installed" ? "Apri l'app WAIves sul Mac" : "Installa WAIves sul Mac";
+  b.textContent = st === "installed" ? "Apri l'app wAIves sul Mac" : "Installa wAIves sul Mac";
   b.onclick = () => desktop.install[st === "installed" ? "open" : "request"]().catch(() => {});
   f.appendChild(b);
 }
@@ -635,7 +635,7 @@ async function app() {
   desktop.app.dock.setBadge(n ? String(n) : "").catch(() => {});
   const menu = [{ label: n ? (n === 1 ? "1 nuova notizia" : n + " nuove notizie") : "Nessuna notizia nuova", enabled: false }, { type: "separator" },
     ...list.map(v => ({ label: (SEG.NEW.has(v.id) ? "● " : "") + cut(v.titolo, 64), href: /^https:\/\//.test(v.fonte) ? v.fonte : undefined, click: it => { if (!it.opened) desktop.window.show().catch(() => {}); } })),
-    { type: "separator" }, { label: "Apri WAIves", click: () => desktop.window.show().catch(() => {}) }, { label: "Controlla ora", click: () => check(true) }];
+    { type: "separator" }, { label: "Apri wAIves", click: () => desktop.window.show().catch(() => {}) }, { label: "Controlla ora", click: () => check(true) }];
   desktop.tray.set({ icon: draw(36, true), title: n ? String(n) : "", toolTip: n ? n + " nuove notizie AI" : "Notizie AI", menu }).catch(() => {});
   setInterval(check, 30 * 60 * 1000);
 }

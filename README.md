@@ -1,16 +1,16 @@
-# WAIves · dati e widget
+# wAIves · dati e widget
 
-Le notizie AI di WAIves ("onde di cambiamento sull'AI") e il widget per iPhone che le mostra.
+Le notizie AI di wAIves ("onde di cambiamento sull'AI") e il widget per iPhone che le mostra.
 Il repository è **pubblico**: qui c'è solo quello che va anche sulla pagina pubblica, niente dell'area privata.
 
 ## Cosa c'è
 
 | File | Cosa contiene | Chi lo cambia |
 | --- | --- | --- |
-| `data.json` | Le ultime 12 notizie per il widget | Il motore di WAIves, da solo, alle 6:20, 14:20 e 20:20 (non modificarlo a mano) |
+| `data.json` | Le ultime 12 notizie per il widget | Il motore di wAIves, da solo, alle 6:20, 14:20 e 20:20 (non modificarlo a mano) |
 | `widget/tema.json` | Il design del widget: colori, scritte, nomi e colori delle categorie | Francesco e Luigi |
 | `widget/widget.js` | Il codice del widget, uguale per l'edizione personale e quella pubblica | Francesco e Luigi |
-| `pagina/index.html` | La pagina WAIves (design, disposizione, testi fissi), uguale per la pagina di lavoro e quella pubblica | Francesco e Luigi |
+| `pagina/index.html` | La pagina wAIves (design, disposizione, testi fissi), uguale per la pagina di lavoro e quella pubblica | Francesco e Luigi |
 
 ## Cambiare il design
 
@@ -21,7 +21,7 @@ Il repository è **pubblico**: qui c'è solo quello che va anche sulla pagina pu
   - Tieni le due edizioni ben diverse: il personale e il pubblico non vanno confusi.
 - **Struttura** (un pezzo nuovo, un'altra disposizione): modifica `widget/widget.js`. La riga `const PUB = false;` vale per l'edizione personale; il widget pubblico usa lo stesso file con `const PUB = true;`. I due widget di Luigi vengono aggiornati in automatico; il proprio widget ognuno lo aggiorna chiedendolo al suo Claude.
 
-## Cambiare la pagina WAIves
+## Cambiare la pagina wAIves
 
 - Modifica `pagina/index.html` e fai il commit su `main`. 4 volte al giorno (8:41, 12:41, 16:41, 21:41) un'attività di Luigi controlla il repository: se il file è cambiato, lo porta sulla pagina di lavoro e su quella pubblica. Le pagine aperte si ricaricano da sole.
 - Le notizie non stanno qui: la pagina le legge dal file `novita.json` che il motore aggiorna alle 6, 14 e 20. Non scriverle dentro l'HTML.
