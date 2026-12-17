@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WAIves</title>
+<title>WAIves of change</title>
 <script src="modo.js"></script>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["menu-bar"]}</script>
 <meta name="claude:search" content="WAIves (onde di cambiamento sull'AI) è un sito delle novità vere sull'intelligenza artificiale (Claude, ChatGPT, Gemini e altri), solo da fonti ufficiali. Si apre con un carosello di notizie da scorrere in orizzontale, una alla volta, poi sezioni per categoria con nomi chiari (Nuove notizie dall'ultima visita, Devi fare qualcosa, Nuove cose da provare, Lavora meglio, Nuove AI, Proteggiti, Il mondo dell'AI) e Tutte le notizie in ordine dal più recente. Ogni notizia si apre con cosa cambia per te, esempi e il prompt visibile da aprire in Claude. Le notizie si scorrono anche con due dita sul trackpad. Stile sobrio da sito istituzionale: fondo sfumato tra azzurro nebbia e avorio, intestazione blu scuro, dettagli in ambra, turchese e verde smeraldo e colori tenui per le categorie.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#ECECEF;--card:#FFFFFF;--ink:#101114;--mute:#55575F;--soft:#8E909A;--line:#D4D5DB;--laser:#FF4D3D;--laser2:#D42E1E;--F:Sora,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -237,6 +237,7 @@ h1,h2,h3,h4{font-family:var(--FH);letter-spacing:-.02em;font-weight:600}h1,h2{fo
 .dots i{border-radius:2px}.dots i.on{background:var(--brand)}
 .mbtabs button{border:1px solid var(--line)}.mbtabs button.on{background:var(--brand);border-color:var(--brand)}
 .bd.new{background:var(--brand)}.s5 .n{color:var(--brand)}
+.logo .oc{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;font-size:.8em;letter-spacing:.01em;color:#E9C77B;margin-left:.32em}@media(max-width:380px){.logo .oc{display:none}}
 /* la pila scorre in orizzontale */
 .pila{height:440px;perspective:none;overflow:hidden;border-radius:12px}
 .pc{inset:0;height:auto;box-shadow:none;border:1px solid var(--line);filter:none!important;opacity:1;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
@@ -285,7 +286,7 @@ footer{background:rgba(255,255,255,.55)}
 </head>
 <body>
 <header class="hd"><div class="w">
-<a class="logo" href="#home" aria-label="WAIves"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 34q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#FF4D3D" stroke-width="11" stroke-linecap="round"/><path d="M10 62q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/><path d="M10 90q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#B7B8C0" stroke-width="11" stroke-linecap="round"/></svg><span>W<span style="color:#FF4D3D">AI</span>ves</span></a>
+<a class="logo" href="#home" aria-label="WAIves of change"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 34q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#FF4D3D" stroke-width="11" stroke-linecap="round"/><path d="M10 62q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/><path d="M10 90q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#B7B8C0" stroke-width="11" stroke-linecap="round"/></svg><span>W<span style="color:#FF4D3D">AI</span>ves<em class="oc">of change</em></span></a>
 <nav class="nav" id="nav" aria-label="Sezioni"></nav>
 <button class="ib s" id="sbtn" type="button" aria-label="Cerca e menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 </div></header>
