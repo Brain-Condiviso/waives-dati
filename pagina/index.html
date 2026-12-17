@@ -541,8 +541,13 @@ function draw(size, tray) {
 async function offer() {
   await wait();
   const st = await desktop?.install?.state?.().catch(() => "unavailable");
-  if (st !== "available" && !(st === "installed" && desktop.install.open)) return;
-  const f = document.getElementById("foot"), b = document.createElement("button");
+  const f = document.getElementById("foot");
+  if (st !== "available" && !(st === "installed" && desktop.install.open)) {
+    const p = document.createElement("p"); p.style.cssText = "margin:14px 0 0;font-size:14px;color:var(--mute)";
+    p.textContent = "Vuoi WAIves come app sul Mac? Apri questa pagina nell'app Claude per Mac: in fondo trovi il pulsante Installa.";
+    f.appendChild(p); return;
+  }
+  const b = document.createElement("button");
   b.className = "btn dk"; b.type = "button"; b.style.marginTop = "14px"; b.style.display = "block";
   b.textContent = st === "installed" ? "Apri l'app WAIves sul Mac" : "Installa WAIves sul Mac";
   b.onclick = () => desktop.install[st === "installed" ? "open" : "request"]().catch(() => {});
@@ -591,7 +596,7 @@ document.addEventListener("click", async e => {
     paint(id);
   } catch (x) { paint(id, "Salvato solo su questo dispositivo."); }
 });
-if (!window.WAIVES_PUB) { if (desktop?.tray && desktop?.window) app(); else offer(); }
+if (desktop?.tray && desktop?.window) app(); else offer();
 </script>
 </body>
 </html>
