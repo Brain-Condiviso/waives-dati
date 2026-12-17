@@ -1,0 +1,14 @@
+{
+  "personale": { "scritta": "Per te", "fondo": "#ECECEF", "accento": "#D42E1E", "strato1": "#C9CAD1", "strato2": "#DCDDE2" },
+  "pubblica": { "scritta": "Pubblica", "fondo": "#E3EAF6", "accento": "#1F4FD0", "strato1": "#B9C8E6", "strato2": "#CFDAEF" },
+  "carta": "#FFFFFF",
+  "inchiostro": "#101114",
+  "categorie": {
+    "fare": { "nome": "Devi fare qualcosa", "colore": "#C42414" },
+    "provare": { "nome": "Nuove cose da provare", "colore": "#1F55E0" },
+    "meglio": { "nome": "Lavora meglio", "colore": "#6440D8" },
+    "ai": { "nome": "Nuove AI", "colore": "#101114" },
+    "proteggiti": { "nome": "Proteggiti", "colore": "#8A5300" },
+    "mondo": { "nome": "Il mondo dell'AI", "colore": "#55575F" }
+  }
+}
