@@ -6,9 +6,9 @@
 <title>WAIves</title>
 <script src="modo.js"></script>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["menu-bar"]}</script>
-<meta name="claude:search" content="WAIves (onde di cambiamento sull'AI) è un sito delle novità vere sull'intelligenza artificiale (Claude, ChatGPT, Gemini e altri), solo da fonti ufficiali. Si apre con una pila 3D animata di notizie da sfogliare una alla volta, poi sezioni per categoria con nomi chiari (Nuove notizie dall'ultima visita, Devi fare qualcosa, Nuove cose da provare, Lavora meglio, Nuove AI, Proteggiti, Il mondo dell'AI) e Tutte le notizie in ordine dal più recente. Ogni notizia si apre con cosa cambia per te, esempi e il prompt visibile da aprire in Claude. Grigio alluminio, grafite e rosso laser.">
+<meta name="claude:search" content="WAIves (onde di cambiamento sull'AI) è un sito delle novità vere sull'intelligenza artificiale (Claude, ChatGPT, Gemini e altri), solo da fonti ufficiali. Si apre con un carosello di notizie da scorrere in orizzontale, una alla volta, poi sezioni per categoria con nomi chiari (Nuove notizie dall'ultima visita, Devi fare qualcosa, Nuove cose da provare, Lavora meglio, Nuove AI, Proteggiti, Il mondo dell'AI) e Tutte le notizie in ordine dal più recente. Ogni notizia si apre con cosa cambia per te, esempi e il prompt visibile da aprire in Claude. Le notizie si scorrono anche con due dita sul trackpad. Stile sobrio da sito istituzionale: fondo sfumato tra azzurro nebbia e avorio, intestazione blu scuro, dettagli in ambra, turchese e verde smeraldo e colori tenui per le categorie.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#ECECEF;--card:#FFFFFF;--ink:#101114;--mute:#55575F;--soft:#8E909A;--line:#D4D5DB;--laser:#FF4D3D;--laser2:#D42E1E;--F:Sora,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -215,11 +215,77 @@ pre{white-space:pre-wrap;overflow:auto;font:14px/1.5 ui-monospace,Menlo,monospac
 .toast.v{translate:-50% 0}
 footer{padding-block:40px;color:var(--mute);font-size:14px;margin-top:40px;border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* stile professionale: angoli contenuti, bordi sottili, colori tenui */
+:root{--bg:#F5F6F8;--card:#FFFFFF;--ink:#16191F;--mute:#5B6271;--soft:#8A909C;--line:#E2E5EB;--laser:#C8372D;--laser2:#B5322A;--brand:#24497A;--tint:#EEF3F9;--F:Inter,system-ui,-apple-system,sans-serif;--FH:"Inter Tight",Inter,system-ui,sans-serif}
+h1,h2,h3,h4{font-family:var(--FH);letter-spacing:-.02em;font-weight:600}h1,h2{font-weight:700}
+.logo{font-family:var(--FH)}
+:focus-visible{outline-color:var(--brand);border-radius:4px}
+.hd{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}
+.nav a{border-radius:6px;padding:8px 12px}.nav a[aria-current]{background:var(--tint);color:var(--brand)}
+.ib{border-radius:8px}
+.btn{border-radius:8px;background:var(--brand)}.btn.dk{background:var(--ink)}.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.pc,.mbb,.mbt,.cd,.cat,.fcard,.tl button,.s5 button,.lgc,.lti,.kpi div,.ltst,.dfa,.sband,.lav,.noi,.provato,.impl,#schA,.guida .gst li{border-radius:12px}
+.ex,.fg,.warn,.pimg,pre,select,.sb input,.cf input,.cf select,.lav textarea,#sidenav a,.mbr .vis,#sto .sv,.cambia{border-radius:10px}
+.fg-p li,.fg-pd>div,.fg-d li,.fg-u li,.tl .th,.gv i,.mbh .ic,.sh .ic,.cat .ic,.ph small{border-radius:8px}
+.lab b,.bd,.mbtabs button,.ltst b,.vd,.noi .vd,.toast{border-radius:6px}
+.cd,.cat,.fcard,.tl button,.s5 button,.lgc,.lti,.kpi div,.ltst,.dfa,.mbb,.guida .gst li{border:1px solid var(--line);box-shadow:none}
+.cd:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(22,25,31,.08)}.cat:hover,.fcard:hover{transform:translateY(-2px)}.tl button:hover{transform:none;border-color:#C9D3E1}
+.cat .ic::before,.cat .ic::after{display:none}
+.cambia{background:var(--tint);color:var(--ink)}.cambia b{color:var(--brand)}
+.sband{background:var(--brand)}.sband span{color:#D5E0EE}.sband i{color:#fff}
+.ltst i,.dfa h3{color:var(--laser)}
+.dots i{border-radius:2px}.dots i.on{background:var(--brand)}
+.mbtabs button{border:1px solid var(--line)}.mbtabs button.on{background:var(--brand);border-color:var(--brand)}
+.bd.new{background:var(--brand)}.s5 .n{color:var(--brand)}
+/* la pila scorre in orizzontale */
+.pila{height:440px;perspective:none;overflow:hidden;border-radius:12px}
+.pc{inset:0;height:auto;box-shadow:none;border:1px solid var(--line);filter:none!important;opacity:1;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.pc[data-o="0"]{transform:none}
+.pc[data-o="1"],.pc[data-o="2"],.pc[data-o="3"],.pc[data-o="far"]{transform:translate3d(calc(100% + 16px),0,0);opacity:1;pointer-events:none}
+.pc[data-o="gone"]{transform:translate3d(calc(-100% - 16px),0,0);opacity:1}
+@media(max-width:640px){.pila{height:500px}}
+/* fondo bianco, intestazione blu scuro */
+:root{--bg:#FFFFFF;--line:#DDE2E9;--head:#16304F}
+.hd{background:var(--head);border-bottom:0;color:#fff}
+.nav a{color:#C3D0E2}.nav a:hover{color:#fff}.nav a[aria-current]{background:rgba(255,255,255,.12);color:#fff}
+.hd .ib{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.mind{border-bottom:1px solid var(--line);padding-bottom:20px}
+.ex,.mbtabs button{background:#F6F7F9}.mbtabs button.on{background:var(--brand)}
+.fg{background:#F6F7F9}
+footer{background:#F6F7F9;border-top:1px solid var(--line)}
+.pila{touch-action:pan-y;overscroll-behavior-x:contain}
+/* fondo sfumato: azzurro nebbia e avorio */
+body{background:#F4F5F7 linear-gradient(165deg,#E6ECF4 0%,#EEF1F5 35%,#F7F5F0 75%,#F6F4EE 100%) fixed}
+footer{background:rgba(255,255,255,.55)}
+.mind{border-bottom-color:rgba(22,48,79,.12)}
+/* tocco professionale nello scorrimento */
+.pc .ph img{transform:scale(1.06);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.pc[data-o="0"] .ph img{transform:none}
+.pc[data-o="0"] .tx>*{animation:txin .55s cubic-bezier(.2,.7,.2,1) both}
+.pc[data-o="0"] .tx>*:nth-child(2){animation-delay:.08s}.pc[data-o="0"] .tx>*:nth-child(3){animation-delay:.14s}.pc[data-o="0"] .tx>*:nth-child(n+4){animation-delay:.2s}
+@keyframes txin{from{opacity:0;transform:translate3d(18px,0,0)}to{opacity:1;transform:none}}
+.pc[data-o="0"]{box-shadow:0 1px 2px rgba(22,48,79,.06),0 12px 32px rgba(22,48,79,.08)}
+.dots i{transition:background .4s,width .4s cubic-bezier(.2,.7,.2,1)}
+/* dettagli: ambra, turchese, smeraldo */
+:root{--amb:#C98A1B;--amb2:#9E6A0E;--tur:#14707A;--sme:#177A50;--brand:var(--tur);--tint:#E9F4F3}
+.hd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--amb),#1E9AA0 50%,#1F8A5B)}
+:focus-visible{outline-color:var(--tur)}
+.dots i.on{background:var(--tur)}
+.bd.new{background:var(--sme)}
+.s5 .n{color:var(--amb)}
+.ltst i,.dfa h3{color:var(--amb2)}
+.ltst b{background:var(--sme)}
+.sh a,.mba{color:var(--tur)}
+.sband{background:linear-gradient(120deg,var(--tur),var(--sme))}.sband i{color:#F6CF7E}
+.cambia{background:var(--tint)}.cambia b{color:var(--tur)}
+.ctl .ib:hover,.mbar .ib:hover{border-color:var(--tur);color:var(--tur)}
+.kpi b{color:var(--tur)}
+@keyframes sale{from{transform:translate3d(0,14px,0)}to{transform:none}}
 </style>
 </head>
 <body>
 <header class="hd"><div class="w">
-<a class="logo" href="#home" aria-label="WAIves"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 34q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#FF4D3D" stroke-width="11" stroke-linecap="round"/><path d="M10 62q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#101114" stroke-width="11" stroke-linecap="round"/><path d="M10 90q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#B7B8C0" stroke-width="11" stroke-linecap="round"/></svg><span>W<span style="color:#FF4D3D">AI</span>ves</span></a>
+<a class="logo" href="#home" aria-label="WAIves"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 34q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#FF4D3D" stroke-width="11" stroke-linecap="round"/><path d="M10 62q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/><path d="M10 90q12.5-14 25 0t25 0 25 0 25 0" fill="none" stroke="#B7B8C0" stroke-width="11" stroke-linecap="round"/></svg><span>W<span style="color:#FF4D3D">AI</span>ves</span></a>
 <nav class="nav" id="nav" aria-label="Sezioni"></nav>
 <button class="ib s" id="sbtn" type="button" aria-label="Cerca e menu" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 </div></header>
@@ -239,12 +305,12 @@ ai:'<rect x="6" y="6" width="12" height="12" rx="3" fill="none" stroke="currentC
 proteggiti:'<path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
 mondo:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="2"/>'};
 const C={
-fare:{n:"Devi fare qualcosa",h:"Qualcosa si è fermato, scade o cambia: serve un tuo passo.",c:"#E0301F"},
-provare:{n:"Nuove cose da provare",h:"Funzioni appena arrivate che puoi usare subito.",c:"#1B1D22"},
-meglio:{n:"Lavora meglio",h:"Strumenti che già usi diventano più veloci o più precisi.",c:"#1B1D22"},
-ai:{n:"Nuove AI",h:"Modelli e assistenti appena usciti, spiegati semplici.",c:"#1B1D22"},
-proteggiti:{n:"Proteggiti",h:"Truffe, privacy e sicurezza: cosa sapere e cosa fare.",c:"#1B1D22"},
-mondo:{n:"Il mondo dell'AI",h:"Aziende, mercato e regole. Per capire, niente da fare.",c:"#6B6D76"}};
+fare:{n:"Devi fare qualcosa",h:"Qualcosa si è fermato, scade o cambia: serve un tuo passo.",c:"#B83A2E"},
+provare:{n:"Nuove cose da provare",h:"Funzioni appena arrivate che puoi usare subito.",c:"#2D5F9A"},
+meglio:{n:"Lavora meglio",h:"Strumenti che già usi diventano più veloci o più precisi.",c:"#5A4E9C"},
+ai:{n:"Nuove AI",h:"Modelli e assistenti appena usciti, spiegati semplici.",c:"#1F6E6A"},
+proteggiti:{n:"Proteggiti",h:"Truffe, privacy e sicurezza: cosa sapere e cosa fare.",c:"#9A6420"},
+mondo:{n:"Il mondo dell'AI",h:"Aziende, mercato e regole. Per capire, niente da fare.",c:"#5D6573"}};
 const ORD=["fare","provare","meglio","ai","proteggiti","mondo"];
 const K={avviso:"fare",provare:"provare",migliora:"meglio",modelli:"ai",quadro:"mondo"};
 const cat=v=>v.famiglia==="sicurezza"?"proteggiti":(K[v.categoria]||"mondo");
@@ -279,7 +345,7 @@ const recent=a=>a.slice().sort((x,y)=>y.data.localeCompare(x.data)||(y.forza||0)
 /* la pila */
 const pila=list=>{deck=list;cur=0;if(!list.length)return `<p class="empty">Niente da mostrare per questo profilo.</p>`;
  return `<div class="pila" id="pila" aria-roledescription="pila di notizie">${list.map((v,i)=>`<button class="pc" type="button" data-id="${esc(v.id)}" data-o="${i<4?i:"far"}" style="z-index:${100-i}"><span class="vis">${vis(v)}</span><span class="tx">${lab(v)}<h2>${esc(v.titolo)}</h2><p>${esc(v.cambia||v.cosa)}</p><span>${badges(v)}</span><span class="go"><span class="btn">Apri la notizia</span></span></span></button>`).join("")}</div>
- <div class="ctl"><span class="n" id="pn">1 di ${list.length}</span><span class="dots" id="pd">${list.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</span><button class="ib" type="button" data-step="-1" aria-label="Notizia precedente"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 12l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ib" type="button" data-step="1" aria-label="Notizia successiva"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`};
+ <div class="ctl"><span class="n" id="pn">1 di ${list.length}</span><span class="dots" id="pd">${list.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</span><button class="ib" type="button" data-step="-1" aria-label="Notizia precedente"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ib" type="button" data-step="1" aria-label="Notizia successiva"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`};
 function go(n){if(!deck.length)return;cur=(n+deck.length)%deck.length;const cs=document.querySelectorAll("#pila .pc");cs.forEach((c,i)=>{const o=i-cur;c.dataset.o=o<0?"gone":o<4?String(o):"far";c.tabIndex=o===0?0:-1});const pn=$("pn");if(pn)pn.textContent=`${cur+1} di ${deck.length}`;document.querySelectorAll("#pd i").forEach((d,i)=>d.classList.toggle("on",i===cur))}
 const card=v=>`<button class="cd" type="button" data-id="${esc(v.id)}"><span class="vis">${vis(v)}</span><span class="tx">${lab(v)}<h3>${esc(v.titolo)}</h3><p>${esc(v.cambia||v.cosa)}</p>${badges(v)}</span></button>`;
 const head=(k,n,more)=>`<div class="sh"><div class="t"><span class="ic" style="background:${C[k].c}">${svg(k)}</span><div><h2>${C[k].n}</h2><p>${C[k].h}</p></div></div>${more?`<a href="#cat-${k}">Vedi tutte (${n}) →</a>`:""}</div>`;
@@ -514,12 +580,18 @@ document.addEventListener("click",async e=>{
 });
 let sy=null,sx=0;
 document.addEventListener("pointerdown",e=>{if(e.target.closest("#pila")){sy=e.clientY;sx=e.clientX}});
-document.addEventListener("pointerup",e=>{if(sy===null)return;const dy=e.clientY-sy,dx=e.clientX-sx;sy=null;if(Math.abs(dy)>40&&Math.abs(dy)>Math.abs(dx)){go(cur+(dy<0?1:-1));supp=true;setTimeout(()=>supp=false,50)}else if(Math.abs(dx)>50){go(cur+(dx<0?1:-1));supp=true;setTimeout(()=>supp=false,50)}});
+document.addEventListener("pointerup",e=>{if(sy===null)return;const dy=e.clientY-sy,dx=e.clientX-sx;sy=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){go(cur+(dx<0?1:-1));supp=true;setTimeout(()=>supp=false,50)}});
 let supp=false;document.addEventListener("click",e=>{if(supp&&e.target.closest("#pila")){e.stopImmediatePropagation();e.preventDefault()}},true);
 document.addEventListener("change",e=>{if(e.target.id==="prof"){prof=e.target.value;try{localStorage.setItem("nai-prof",prof)}catch(x){}route()}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeS();side(false);return}if($("sch").classList.contains("v")||$("side").classList.contains("v")||/input|select|textarea/i.test(e.target.tagName))return;if(!$("pila"))return;if(e.key==="ArrowDown"||e.key==="ArrowRight"){const r=$("pila").getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){e.preventDefault();go(cur+1)}}if(e.key==="ArrowUp"||e.key==="ArrowLeft"){const r=$("pila").getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){e.preventDefault();go(cur-1)}}});
 const ricontrolla=()=>{if(!D||$("sch").classList.contains("v")||$("side").classList.contains("v"))return;fetch("novita.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.aggiornato&&d.aggiornato!==D.aggiornato){try{sessionStorage.removeItem("seg-new")}catch(e){}location.reload()}}).catch(()=>{})};
 setInterval(ricontrolla,10*60*1000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")ricontrolla()});
+/* due dita sul trackpad: ogni gesto = una notizia. Lo slancio dopo il gesto non sposta altro, ma un nuovo gesto riparte subito */
+let wx=0,wl=false,wdir=0,wpk=0,wlo=0,wdec=false,wlast=0,wt=0;
+document.addEventListener("wheel",e=>{if(!e.target.closest||!e.target.closest("#pila")||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();
+ const a=Math.abs(e.deltaX),s=Math.sign(e.deltaX),now=performance.now();clearTimeout(wt);wt=setTimeout(()=>{wl=false;wx=0},140);
+ if(wl){if(s!==wdir&&a>4)wl=false;else{wpk=Math.max(wpk,a);if(a<wpk*.6)wdec=true;if(wdec){wlo=Math.min(wlo,a);if(a>wlo*1.8+6&&now-wlast>180)wl=false}}if(wl)return;wx=0}
+ wx+=e.deltaX;if(Math.abs(wx)>30){go(cur+(wx>0?1:-1));wl=true;wdir=Math.sign(wx);wpk=a;wlo=a;wdec=false;wlast=now;wx=0}},{passive:false});
 fetch("novita.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(init).catch(()=>{$("main").innerHTML=`<div class="w pg"><p class="empty">Non riesco a caricare le notizie. Riprova tra poco.</p></div>`});
 }
 </script>
