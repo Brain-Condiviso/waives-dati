@@ -1,11 +1,19 @@
 # Richieste di design di Luigi (per Francesco)
 
-Aggiornato il 17/12/2026. Il design lo cura Francesco. Qui ci sono i desideri di Luigi e le prove già scartate, così non si rifanno.
+Aggiornato il 18/12/2026. Il design lo cura Francesco. Qui ci sono i desideri di Luigi e le prove già scartate, così non si rifanno.
 
 ## Deciso
 - Il nome si scrive **wAIves**, con la w minuscola. "AI" è evidenziato.
 - Il nome intero è **wAIves *of change***. "of change" va sotto wAIves, più piccolo, in corsivo elegante, centrato e largo da inizio a fine quanto wAIves (vedi `pagina/index.html`, classi `.logo .lw` e `.oc`).
 - Ogni notizia mostra la data e l'ora di uscita ("16 dic · ore 19:28").
+
+## Assetto attuale (scelto da Luigi la notte del 17-18/12)
+- **Tema «Onda viva»**: fondo mare scuro (#04121C → #0E4A5C), schede in vetro (bianco al 7,5% con sfocatura), testo #EAF7F8. È il blocco CSS «tema Onda viva» in fondo allo `<style>` di `pagina/index.html`.
+- **Sfondo «Luce sott'acqua»**: i riflessi di luce del fondo di una piscina. Sono due strati SVG (feTurbulence) che si spostano piano (`.oceano .luce`). Ha preso il posto delle onde disegnate, che Luigi trovava troppo stilizzate.
+- **Animazioni** (prese da un reel indicato da Luigi, senza la parte pubblicitaria): il titolo «Cosa c'è da fare / provare / proteggerti / scoprire» con la parola che rotola, la frase del giorno sotto in corsivo, un bagliore che segue il mouse, le notizie che arrivano inclinate, la scheda principale che si inclina in 3D, le schede che si sollevano al passaggio. Chi ha «riduci movimento» attivo le vede ferme.
+- **Filtri**: gli stessi 6 della pagina, con Proteggiti per la sicurezza.
+- **Widget**: scuri anche loro (`widget/tema.json`). Il personale ha fondo #061B29 con accento rosso, il pubblico #08182E con accento azzurro #7FE3EA. Da ora non sono più sempre chiari.
+- Le bozze sono nello spazio di design (Claude Design): https://claude.ai/artifact/B9nAhkqy9NAiSm1qYLdAzo
 
 ## Desiderio di Luigi (da realizzare)
 - Logo **meno stilizzato e più artistico**, in un pezzo unico (onda e scritta non separate).
