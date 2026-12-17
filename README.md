@@ -23,11 +23,11 @@ Il repository è **pubblico**: qui c'è solo quello che va anche sulla pagina pu
 
 ## Cambiare la pagina WAIves
 
-- Modifica `pagina/index.html` e fai il commit su `main`. Ogni ora (dalle 7 alle 23) un'attività di Luigi controlla il repository: se il file è cambiato, lo porta sulla pagina di lavoro e su quella pubblica. Le pagine aperte si ricaricano da sole.
+- Modifica `pagina/index.html` e fai il commit su `main`. 4 volte al giorno (8:41, 12:41, 16:41, 21:41) un'attività di Luigi controlla il repository: se il file è cambiato, lo porta sulla pagina di lavoro e su quella pubblica. Le pagine aperte si ricaricano da sole.
 - Le notizie non stanno qui: la pagina le legge dal file `novita.json` che il motore aggiorna alle 6, 14 e 20. Non scriverle dentro l'HTML.
 - La pagina pubblica usa lo stesso file: il codice controlla `window.WAIVES_PUB` per nascondere l'area privata (lavori, voti, «Implementa nel brain», app Mac). Lascia quei controlli dove sono.
 - Regole delle pagine Claude: niente script o immagini da altri siti (sono bloccati), tutto nel file.
-- Se una modifica rompe la pagina, basta un commit che la sistema: all'ora successiva torna a posto.
+- Se una modifica rompe la pagina, basta un commit che la sistema: al controllo successivo torna a posto.
 
 ## Aggiungere il widget sul proprio iPhone
 
